@@ -1,21 +1,21 @@
-# TagForge • Guia da Beta 1 para Windows
+# TagForge • Guia da Beta 2 para Windows
 
-[Baixar a versão completa](https://github.com/feradomu/TagForge/releases/download/v2.43.0-beta.1/TagForge-2.43.0-beta.1-Windows-x64.zip) · [Arquivos da Release](https://github.com/feradomu/TagForge/releases/tag/v2.43.0-beta.1)
+[Baixar a versão completa](https://github.com/feradomu/TagForge/releases/download/v2.43.0-beta.2/TagForge-2.43.0-beta.2-Windows-x64.zip) · [Arquivos da Release](https://github.com/feradomu/TagForge/releases/tag/v2.43.0-beta.2)
 
 **Quer só corrigir o artista de uma música?** Abra a pasta, marque a faixa, dê dois cliques nela, edite **Artista**, conclua a edição e escolha **Só gravar tags**. O arquivo conserva o nome e o caminho.
 
 ## 1. Baixar e abrir
 
-1. Use o link da versão completa acima. Na página da Release, o arquivo certo é **TagForge-2.43.0-beta.1-Windows-x64.zip**. Os arquivos chamados *Source code* são para desenvolvimento.
+1. Use o link da versão completa acima. Na página da Release, o arquivo certo é **TagForge-2.43.0-beta.2-Windows-x64.zip**. Os arquivos chamados *Source code* são para desenvolvimento.
 2. No Explorador de Arquivos, abra Downloads. Clique com o botão direito no ZIP e escolha **Extrair tudo**. Escolha uma pasta em que você possa gravar.
 3. Abra a pasta extraída. Localize **TagForge.exe**. Se o Windows esconder a extensão, procure **TagForge** com o tipo **Aplicativo**.
-4. Abra o aplicativo. A janela deve indicar **Beta 1**. O pacote já traz o .NET para Windows x64. Mantenha juntos o executável, as DLLs e a pasta **Tools**. Para acessar pela área de trabalho, crie um atalho.
+4. Abra o aplicativo. A janela deve indicar **Beta 2**. O pacote já traz o .NET para Windows x64. Mantenha juntos o executável, as DLLs e a pasta **Tools**. Para acessar pela área de trabalho, crie um atalho.
 5. Para o primeiro uso, copie algumas músicas para uma pasta separada. Inclua uma faixa comum e um remix que você conhece bem.
 
 O executável não tem assinatura digital. Para conferir o download, abra o PowerShell na pasta do ZIP e execute:
 
 ```powershell
-Get-FileHash .\TagForge-2.43.0-beta.1-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\TagForge-2.43.0-beta.2-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare a sequência de letras e números com **SHA256SUMS.txt** na mesma Release. Se forem diferentes, descarte o ZIP e baixe novamente.
@@ -96,7 +96,7 @@ Na biblioteca, abra **Mais ferramentas → Desfazer**. Confira a descrição e a
 | A pesquisa não retorna nada | Confira a conexão e o estado de cada provedor. Tente novamente sem cache. Use os atalhos do navegador se o site mudou. |
 | O título está certo, mas o artista está errado | Aplique apenas o título e confira os créditos da versão específica antes de editar o artista. |
 | Um campo não pode ser marcado | Verifique se a versão DJ está protegida ou se o campo já está preenchido. |
-| O volume ou a busca pública está indisponível | Confira se baixou a Beta 1 completa e se a pasta Tools está ao lado do executável. |
+| O volume ou a busca pública está indisponível | Confira se baixou a Beta 2 completa e se a pasta Tools está ao lado do executável. |
 | O arquivo não pode ser gravado | Feche outros aplicativos que estejam usando a faixa e confira as permissões da pasta e o atributo somente leitura. |
 | A versão nova chegou | Extraia em outra pasta. Confira o funcionamento antes de remover a pasta anterior. Configurações e caches locais podem persistir fora da pasta do programa. |
 

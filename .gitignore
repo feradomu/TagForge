@@ -43,4 +43,5 @@ obj/
 *.csv
 *_wpftmp.csproj
 /Assets/*.png
+!/Assets/TagForge*.png
 /LEIA-ME.txt

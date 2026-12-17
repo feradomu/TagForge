@@ -1,12 +1,29 @@
-# TagForge
+<p align="center">
+  <img src="Assets/TagForgeLogo.png" width="560" alt="TagForge" />
+</p>
 
-**[Baixar o TagForge completo · Beta 1 para Windows x64](https://github.com/feradomu/TagForge/releases/download/v2.43.0-beta.1/TagForge-2.43.0-beta.1-Windows-x64.zip)** · [Guia passo a passo](GUIA.md) · [Notas e SHA-256](https://github.com/feradomu/TagForge/releases/tag/v2.43.0-beta.1)
+**O TagForge organiza as músicas do seu computador.** Ele ajuda a descobrir quem canta cada faixa, corrigir o que aparece no player, arrumar nomes de arquivos, encontrar cópias e equilibrar o volume. Funciona no Windows e tem ferramentas para DJs que precisam distinguir remixes, edits e versões originais.
 
-Extraia o ZIP inteiro e abra **TagForge.exe**. O pacote completo inclui .NET, rsgain, yt-dlp, fpcalc e o modelo CLAP. As chaves de serviços externos são pessoais. A Beta 1 é um pré-lançamento. Comece com cópias de algumas músicas.
+**[Baixar o TagForge completo · Beta 2 para Windows x64](https://github.com/feradomu/TagForge/releases/download/v2.43.0-beta.2/TagForge-2.43.0-beta.2-Windows-x64.zip)** · [Guia passo a passo](GUIA.md) · [Notas e SHA-256](https://github.com/feradomu/TagForge/releases/tag/v2.43.0-beta.2)
 
-Organizador de bibliotecas musicais para DJs no Windows, desenvolvido em C# com WPF e .NET 10.
+Extraia o ZIP inteiro e abra **TagForge.exe**. O pacote completo inclui .NET, rsgain, yt-dlp, fpcalc e o modelo CLAP. As chaves de serviços externos são pessoais. A Beta 2 é um pré-lançamento. Comece com cópias de algumas músicas.
 
-O TagForge lê os nomes dos arquivos e as tags das músicas, procura créditos em catálogos e apresenta sugestões para revisão. Você pode corrigir os dados dentro da música e manter o caminho usado pelas playlists, ou mudar apenas o nome do arquivo.
+## Um exemplo
+
+Imagine que o arquivo seja `LIA - HORIZONTE (DJ LUA REMIX) FINAL.mp3`, mas o player mostre “DJ Lua” como intérprete. Você pode pesquisar a música, conferir os créditos e, se confirmados, gravar **Lia** como artista e **Horizonte (DJ Lua Remix)** como título. Essas informações dentro do arquivo são as *tags*. Você decide se também quer mudar o nome do arquivo no Windows.
+
+## O que dá para fazer
+
+| Se você quer… | Use o TagForge para… |
+| --- | --- |
+| Identificar uma música | Comparar o nome do arquivo, as tags, a duração, o código da gravação (ISRC) e, quando disponível, uma impressão digital do áudio. |
+| Conferir um remix | Pesquisar em catálogos, YouTube e SoundCloud, abrir as fontes e comparar versões. Em caso de dúvida, o programa pode refazer a busca e deixar a decisão para você. |
+| Arrumar várias faixas de uma vez | Corrigir artista, título, álbum, gênero e outros dados, remover textos de divulgação ou trocar capas. Conferir a prévia antes de gravar. |
+| Achar músicas para um set | Buscar e salvar filtros por ritmo (BPM), tom, energia, gênero ou dados ausentes. Comparar músicas pelo som e revisar pontos de entrada e saída. |
+| Separar cópias de versões diferentes | Conferir grupos de duplicatas, escolher o arquivo que deseja manter e mandar os demais para uma quarentena recuperável. |
+| Reduzir diferenças de volume | Medir o volume e gravar ajustes de ReplayGain para players compatíveis. Também é possível verificar problemas de áudio e converter cópias para WAV. |
+| Preservar playlists | Consultar referências de um XML do Rekordbox antes de renomear e exportar uma cópia com caminhos corrigidos quando disponível. |
+| Voltar atrás | Desfazer o último lote de tags ou nomes, reverter o ReplayGain ou restaurar a última quarentena pelos comandos específicos. |
 
 ## Primeiros passos
 
@@ -23,6 +40,8 @@ O TagForge lê os nomes dos arquivos e as tags das músicas, procura créditos e
 Renomear pode quebrar referências de playlists. Para o primeiro uso, trabalhe com cópias de algumas músicas e conserve um backup da biblioteca e das playlists.
 
 ## Compilar a partir do código-fonte
+
+O programa usa C#, WPF e .NET 10. Quem baixou a edição completa pode pular esta seção.
 
 Para desenvolver o TagForge, use o código do repositório. Em um computador Windows com Git e o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10), execute no PowerShell:
 
@@ -47,7 +66,7 @@ A Central compara as fontes habilitadas e pode reformular a pesquisa por até du
 
 ## Ferramentas opcionais
 
-Quem baixou a Beta 1 completa já tem estas ferramentas na pasta Tools. As instruções abaixo são para quem compila o código ou usa a edição básica. Os executáveis e pesos externos ficam fora do Git. Para habilitar cada recurso, instale os arquivos correspondentes no caminho indicado, relativo à raiz do projeto, e compile novamente. Mantenha as bibliotecas auxiliares e licenças da distribuição original.
+Quem baixou a Beta 2 completa já tem estas ferramentas na pasta Tools. As instruções abaixo são para quem compila o código ou usa a edição básica. Os executáveis e pesos externos ficam fora do Git. Para habilitar cada recurso, instale os arquivos correspondentes no caminho indicado, relativo à raiz do projeto, e compile novamente. Mantenha as bibliotecas auxiliares e licenças da distribuição original.
 
 | Recurso | Origem | Caminho |
 | --- | --- | --- |
@@ -65,5 +84,7 @@ As buscas podem enviar nomes, títulos, créditos, duração e identificadores a
 Não anexe sua biblioteca, chaves, caches, logs completos ou playlists reais a issues. Para relatar problemas, use nomes fictícios e descreva o resultado esperado.
 
 ## Contribuições e licença
+
+Criado por [DJ Fer](https://github.com/feradomu). Arquivos da marca disponíveis para download no [kit visual](https://github.com/feradomu/TagForge/releases/download/v2.43.0-beta.2/TagForge-Marca.zip) ou individualmente em [logotipo SVG](Assets/TagForgeLogo.svg), [logotipo PNG](Assets/TagForgeLogo.png), [símbolo SVG](Assets/TagForgeIcon.svg), [ícone PNG](Assets/TagForge.png) e [ícone para Windows](Assets/TagForge.ico).
 
 Veja [como contribuir](CONTRIBUTING.md). O código original do TagForge está disponível sob a [licença MIT](LICENSE). As bibliotecas, ferramentas externas e modelos mantêm suas respectivas licenças. Consulte [créditos e avisos de terceiros](THIRD-PARTY-NOTICES.txt).

@@ -4469,6 +4469,8 @@ private async Task RenameTracksAsync(List<TrackItem> targets, bool correctFromFi
             var color = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(pair.Value);
             System.Windows.Application.Current.Resources[pair.Key] = new SolidColorBrush(color);
         }
+        BrandWord.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+            light ? "pack://application:,,,/Assets/TagForgeWordLight.png" : "pack://application:,,,/Assets/TagForgeWordDark.png"));
         ThemeButton.Content = light ? "☾  Tema: claro" : "☼  Tema: escuro";
     }
 

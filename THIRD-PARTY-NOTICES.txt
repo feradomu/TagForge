@@ -24,7 +24,7 @@ Copyright Mark Heath and contributors
 License: MIT
 Source: https://github.com/naudio/NAudio
 
-Tools and models included in the full Windows Beta 1 ZIP, separate from the Git source tree
+Tools and models included in the full Windows Beta 2 ZIP, separate from the Git source tree
 
 CLAP HTSAT unfused, quantized ONNX model
 Model and license information: https://huggingface.co/Xenova/clap-htsat-unfused

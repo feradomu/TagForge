@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:models="clr-namespace:CueForge.Models"
         xmlns:local="clr-namespace:CueForge"
-        x:Name="Root" Title="TagForge · Biblioteca DJ · 2.43.0 Beta 1"
-        Icon="Assets/CueForge.ico"
+        x:Name="Root" Title="TagForge · Biblioteca DJ · 2.43.0 Beta 2"
+        Icon="Assets/TagForge.ico"
         Width="1440" Height="900" MinWidth="1000" MinHeight="700" WindowState="Maximized"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource PageBrush}"
         FontFamily="Segoe UI Variable Text" Foreground="{DynamicResource TextBrush}" UseLayoutRounding="True">
@@ -64,13 +64,9 @@
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,24,0">
-                    <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource AccentBrush}">
-                        <TextBlock Text="TF" Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="Black" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="TagForge" FontSize="17" FontWeight="Bold"/>
-                        <TextBlock Text="Biblioteca DJ · Beta 1" Foreground="{DynamicResource MutedBrush}" FontSize="10"/>
-                    </StackPanel>
+                    <Image Source="Assets/TagForge.png" Width="42" Height="42" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <Image x:Name="BrandWord" Source="Assets/TagForgeWordDark.png" Width="121" Height="28"
+                           Margin="8,0,0,0" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="TagForge"/>
                 </StackPanel>
                 <TabControl Grid.Column="1" x:Name="WorkspaceTabs" SelectedIndex="0" SelectionChanged="WorkspaceTabs_SelectionChanged" Background="Transparent" BorderThickness="0" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center">
                     <TabItem Header="Biblioteca &amp; tags" Padding="22,9"/>
@@ -151,12 +147,10 @@
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <StackPanel Margin="4,8,4,26">
                     <StackPanel Orientation="Horizontal">
-                        <Border Width="34" Height="34" CornerRadius="9" Background="{DynamicResource AccentBrush}">
-                            <TextBlock Text="CF" Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="Black" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
+                        <Image Width="34" Height="34" Source="Assets/TagForge.png" RenderOptions.BitmapScalingMode="HighQuality"/>
                         <StackPanel Margin="10,0,0,0">
-                            <TextBlock Text="TagForge IA" FontWeight="Bold" FontSize="18"/>
-                            <TextBlock Text="DJ LIBRARY LAB" Foreground="{DynamicResource MutedBrush}" FontSize="9" FontWeight="SemiBold"/>
+                            <TextBlock Text="TagForge" FontWeight="Bold" FontSize="18"/>
+                            <TextBlock Text="Biblioteca DJ" Foreground="{DynamicResource MutedBrush}" FontSize="10" FontWeight="SemiBold"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
