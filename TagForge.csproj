@@ -10,7 +10,9 @@
     <ApplicationIcon>Assets\CueForge.ico</ApplicationIcon>
     <AssemblyName>TagForge</AssemblyName>
     <RootNamespace>CueForge</RootNamespace>
-    <Version>2.43.0</Version>
+    <Version>2.43.0-beta.1</Version>
+    <Authors>DJ Fer</Authors>
+    <Company>DJ Fer</Company>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
@@ -63,7 +65,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="README.md;THIRD-PARTY-NOTICES.txt;LICENSE">
+    <Content Include="GUIA.md;README.md;THIRD-PARTY-NOTICES.txt;LICENSE">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>

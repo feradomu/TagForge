@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:models="clr-namespace:CueForge.Models"
         xmlns:local="clr-namespace:CueForge"
-        x:Name="Root" Title="TagForge · Biblioteca DJ"
+        x:Name="Root" Title="TagForge · Biblioteca DJ · 2.43.0 Beta 1"
         Icon="Assets/CueForge.ico"
         Width="1440" Height="900" MinWidth="1000" MinHeight="700" WindowState="Maximized"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource PageBrush}"
@@ -69,7 +69,7 @@
                     </Border>
                     <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="TagForge" FontSize="17" FontWeight="Bold"/>
-                        <TextBlock Text="Biblioteca DJ" Foreground="{DynamicResource MutedBrush}" FontSize="10"/>
+                        <TextBlock Text="Biblioteca DJ · Beta 1" Foreground="{DynamicResource MutedBrush}" FontSize="10"/>
                     </StackPanel>
                 </StackPanel>
                 <TabControl Grid.Column="1" x:Name="WorkspaceTabs" SelectedIndex="0" SelectionChanged="WorkspaceTabs_SelectionChanged" Background="Transparent" BorderThickness="0" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center">
@@ -266,7 +266,7 @@
                             <StackPanel>
                                 <TextBlock Text="CÓPIAS &amp; SAÍDA SEGURA" Foreground="{DynamicResource AccentTextBrush}" FontSize="10" FontWeight="Bold"/>
                                 <TextBlock Text="O original permanece intacto nas correções de áudio." Foreground="{DynamicResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,3,0,9"/>
-                                <WrapPanel><Button Style="{StaticResource CompactButton}" Click="ApplyQualityCorrectionCopy_Click" Content="Corrigir em cópia" Margin="0,0,6,6" ToolTip="Aplica a recomendação em uma nova cópia, sem alterar o original"/><Button Style="{StaticResource CompactButton}" Click="ConvertWav_Click" Content="Converter WAV" Margin="0,0,6,6" ToolTip="Cria cópias WAV verificadas em outra pasta sem alterar os originais"/><Button Style="{StaticResource CompactButton}" Click="ExportRekordboxRelinkedXml_Click" Content="7  XML da pasta" Margin="0,0,6,6" ToolTip="Gerar XML reduzido somente da pasta processada"/><Button Style="{StaticResource CompactButton}" Click="UndoLastOperation_Click" Content="Desfazer" Margin="0,0,0,6"/></WrapPanel>
+                                <WrapPanel><Button Style="{StaticResource CompactButton}" Click="ApplyQualityCorrectionCopy_Click" Content="Corrigir em cópia" Margin="0,0,6,6" ToolTip="Aplica a recomendação em uma nova cópia, sem alterar o original"/><Button Style="{StaticResource CompactButton}" Click="ConvertWav_Click" Content="Converter WAV" Margin="0,0,6,6" ToolTip="Cria cópias WAV verificadas em outra pasta sem alterar os originais"/><Button Style="{StaticResource CompactButton}" Click="ExportRekordboxRelinkedXml_Click" Content="XML da pasta" Margin="0,0,6,6" ToolTip="Gerar XML reduzido somente da pasta processada"/><Button Style="{StaticResource CompactButton}" Click="UndoLastOperation_Click" Content="Desfazer" Margin="0,0,0,6"/></WrapPanel>
                             </StackPanel>
                         </Border>
                     </Grid>

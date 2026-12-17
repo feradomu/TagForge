@@ -24,27 +24,40 @@ Copyright Mark Heath and contributors
 License: MIT
 Source: https://github.com/naudio/NAudio
 
-Optional tools and models (versions below describe the development environment)
+Tools and models included in the full Windows Beta 1 ZIP, separate from the Git source tree
 
 CLAP HTSAT unfused, quantized ONNX model
 Model and license information: https://huggingface.co/Xenova/clap-htsat-unfused
 Original project: https://github.com/LAION-AI/CLAP
+Base model: https://huggingface.co/laion/clap-htsat-unfused (Apache-2.0)
+Conversion: Xenova, quantized ONNX audio encoder. No local changes.
 
-Chromaprint / fpcalc 1.6.1
+Chromaprint / fpcalc 1.6.2
 Copyright Lukáš Lalinský and contributors
 License: LGPL-2.1-or-later
 Source: https://github.com/acoustid/chromaprint
 
-rsgain 3.7 / libebur128 / FFmpeg libraries / TagLib
+rsgain 3.8 / libebur128 / FFmpeg libraries / TagLib
 Copyright Alessandro Ghedini, Matthias C. Hormann, complexlogic and contributors
 License: BSD-2-Clause and applicable bundled component licenses
 Source: https://github.com/complexlogic/rsgain
 Keep the upstream license files with any locally installed distribution.
+Component sources:
+https://github.com/jiixyj/libebur128/tree/v1.2.6
+https://ffmpeg.org/download.html
+https://github.com/taglib/taglib/tree/v2.3.1
+The upstream rsgain Windows package also includes Microsoft Visual C++
+runtime DLLs, which are proprietary redistributables, not MIT code.
 
-yt-dlp 2026.08.19 (public metadata search only; no audio download)
+yt-dlp 2026.12.12 (public metadata search only; no audio download)
 Copyright yt-dlp contributors
-License: Unlicense for project code. Bundled executables have additional terms.
+License: Unlicense for project code. The PyInstaller executable includes GPLv3+ components.
+See Tools/YtDlp/THIRD_PARTY_LICENSES.txt and Licenses/GPL-3.0.txt in the full ZIP.
 Source: https://github.com/yt-dlp/yt-dlp
 The YouTube and SoundCloud search extractors are unofficial and may stop working when either service changes.
 
 MusicBrainz and AcoustID remain independent external services governed by their respective terms.
+
+Companion source archives for the separately packaged utilities are provided
+in TagForge-ThirdParty-Sources.zip alongside the full release. See also the
+upstream source links above and the license files in Tools and Licenses.

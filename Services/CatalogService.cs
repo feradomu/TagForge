@@ -8,7 +8,7 @@ public sealed class CatalogService : IDisposable
 {
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(25) };
 
-    public CatalogService() => _http.DefaultRequestHeaders.UserAgent.ParseAdd("TagForge/2.15.3");
+    public CatalogService() => _http.DefaultRequestHeaders.UserAgent.ParseAdd("TagForge/2.43.0-beta.1");
 
     public async Task<IReadOnlyList<MetadataCandidate>> SearchDeezerAsync(string artist, string title, CancellationToken cancellationToken)
     {

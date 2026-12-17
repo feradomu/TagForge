@@ -18,9 +18,9 @@ public sealed class MusicBrainzService : IDisposable
     {
         _http.DefaultRequestHeaders.UserAgent.Clear();
         var clean = new string((contact ?? "").Where(character => character is >= ' ' and <= '~' && character is not '(' and not ')').ToArray()).Trim();
-        var value = string.IsNullOrWhiteSpace(clean) ? "TagForge/2.15.3" : $"TagForge/2.15.3 ({clean[..Math.Min(clean.Length, 120)]})";
+        var value = string.IsNullOrWhiteSpace(clean) ? "TagForge/2.43.0-beta.1" : $"TagForge/2.43.0-beta.1 ({clean[..Math.Min(clean.Length, 120)]})";
         if (!_http.DefaultRequestHeaders.UserAgent.TryParseAdd(value))
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd("TagForge/2.15.3");
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("TagForge/2.43.0-beta.1");
     }
 
     public async Task<MetadataCandidate?> SearchAsync(string artist, string title, CancellationToken cancellationToken)

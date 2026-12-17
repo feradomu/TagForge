@@ -12,6 +12,7 @@ obj/
 /*.slnx
 /*.md
 !/README.md
+!/GUIA.md
 !/CONTRIBUTING.md
 !/SECURITY.md
 /docs/

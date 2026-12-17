@@ -1,5 +1,9 @@
 # TagForge
 
+**[Baixar o TagForge completo · Beta 1 para Windows x64](https://github.com/feradomu/TagForge/releases/download/v2.43.0-beta.1/TagForge-2.43.0-beta.1-Windows-x64.zip)** · [Guia passo a passo](GUIA.md) · [Notas e SHA-256](https://github.com/feradomu/TagForge/releases/tag/v2.43.0-beta.1)
+
+Extraia o ZIP inteiro e abra **TagForge.exe**. O pacote completo inclui .NET, rsgain, yt-dlp, fpcalc e o modelo CLAP. As chaves de serviços externos são pessoais. A Beta 1 é um pré-lançamento. Comece com cópias de algumas músicas.
+
 Organizador de bibliotecas musicais para DJs no Windows, desenvolvido em C# com WPF e .NET 10.
 
 O TagForge lê os nomes dos arquivos e as tags das músicas, procura créditos em catálogos e apresenta sugestões para revisão. Você pode corrigir os dados dentro da música e manter o caminho usado pelas playlists, ou mudar apenas o nome do arquivo.
@@ -18,9 +22,9 @@ O TagForge lê os nomes dos arquivos e as tags das músicas, procura créditos e
 
 Renomear pode quebrar referências de playlists. Para o primeiro uso, trabalhe com cópias de algumas músicas e conserve um backup da biblioteca e das playlists.
 
-## Compilar e abrir
+## Compilar a partir do código-fonte
 
-Esta distribuição contém o código-fonte. Em um computador Windows com Git e o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10), execute no PowerShell:
+Para desenvolver o TagForge, use o código do repositório. Em um computador Windows com Git e o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10), execute no PowerShell:
 
 ```powershell
 git clone https://github.com/feradomu/TagForge.git
@@ -43,7 +47,7 @@ A Central compara as fontes habilitadas e pode reformular a pesquisa por até du
 
 ## Ferramentas opcionais
 
-Os executáveis e pesos externos ficam fora do repositório. Para habilitar cada recurso, instale os arquivos correspondentes no caminho indicado, relativo à raiz do projeto, e compile novamente. Mantenha as bibliotecas auxiliares e licenças da distribuição original.
+Quem baixou a Beta 1 completa já tem estas ferramentas na pasta Tools. As instruções abaixo são para quem compila o código ou usa a edição básica. Os executáveis e pesos externos ficam fora do Git. Para habilitar cada recurso, instale os arquivos correspondentes no caminho indicado, relativo à raiz do projeto, e compile novamente. Mantenha as bibliotecas auxiliares e licenças da distribuição original.
 
 | Recurso | Origem | Caminho |
 | --- | --- | --- |
