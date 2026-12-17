@@ -1,0 +1,82 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\CueForge.ico</ApplicationIcon>
+    <AssemblyName>TagForge</AssemblyName>
+    <RootNamespace>CueForge</RootNamespace>
+    <Version>2.43.0</Version>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SoundFingerprinting" Version="8.12.0" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <Compile Remove="TagForge.Domain\**\*.cs" />
+    <Compile Remove="TagForge.Identity\**\*.cs" />
+    <Compile Remove="TagForge.Transactions\**\*.cs" />
+    <Compile Remove="TagForge.Audio.*\**\*.cs" />
+    <Compile Remove="TagForge.Library\**\*.cs" />
+    <Compile Remove="TagForge.Benchmark\**\*.cs" />
+    <Compile Remove="TagForge.Evaluation\**\*.cs" />
+    <Compile Remove="TagForge.Connectors\**\*.cs" />
+    <!-- O SQLitePCLRaw distribuído pelo EF/Engine ainda não possui correção
+         publicada para a CVE-2025-6965. Os recursos experimentais que o usam
+         ficam fora desta versão até receberem um adaptador seguro. -->
+    <Compile Remove="Services\Persistence\**\*.cs" />
+    <Content Include="Tools\Rsgain\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Include="Tools\Clap\models\Xenova\clap-htsat-unfused\onnx\audio_model_quantized.onnx"
+             Condition="Exists('Tools\Clap\models\Xenova\clap-htsat-unfused\onnx\audio_model_quantized.onnx')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Tools\fpcalc.exe" Condition="Exists('Tools\fpcalc.exe')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <TargetPath>Tools\fpcalc.exe</TargetPath>
+    </Content>
+    <Content Include="Tools\YtDlp\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="README.md;THIRD-PARTY-NOTICES.txt;LICENSE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Resource Include="Assets\CueForge.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="TagForge.Domain\TagForge.Domain.csproj" />
+    <ProjectReference Include="TagForge.Identity\TagForge.Identity.csproj" />
+    <ProjectReference Include="TagForge.Transactions\TagForge.Transactions.csproj" />
+    <ProjectReference Include="TagForge.Library\TagForge.Library.csproj" />
+    <ProjectReference Include="TagForge.Audio.Contracts\TagForge.Audio.Contracts.csproj" />
+    <ProjectReference Include="TagForge.Audio.Worker\TagForge.Audio.Worker.csproj" />
+  </ItemGroup>
+</Project>

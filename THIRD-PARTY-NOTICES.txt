@@ -1,0 +1,50 @@
+TagForge — third-party notices
+
+The MIT license in LICENSE applies to original TagForge code. The following
+dependencies retain their own licenses. NuGet restores the managed packages.
+External executables and model weights are not included in this source release.
+
+SoundFingerprinting 8.12.0
+Copyright 2021 Sergiu Ciumac
+License: MIT (license.txt in the NuGet package)
+Source: https://github.com/AddictedCS/soundfingerprinting
+
+Microsoft.ML.OnnxRuntime 1.22.1
+Copyright Microsoft Corporation
+License: MIT (LICENSE in the NuGet package)
+Source: https://github.com/microsoft/onnxruntime
+
+TagLib# / taglib-sharp 2.3.0
+Copyright TagLib# contributors
+License: LGPL-2.1-only
+Source: https://github.com/mono/taglib-sharp
+
+NAudio 2.2.1
+Copyright Mark Heath and contributors
+License: MIT
+Source: https://github.com/naudio/NAudio
+
+Optional tools and models (versions below describe the development environment)
+
+CLAP HTSAT unfused, quantized ONNX model
+Model and license information: https://huggingface.co/Xenova/clap-htsat-unfused
+Original project: https://github.com/LAION-AI/CLAP
+
+Chromaprint / fpcalc 1.6.1
+Copyright Lukáš Lalinský and contributors
+License: LGPL-2.1-or-later
+Source: https://github.com/acoustid/chromaprint
+
+rsgain 3.7 / libebur128 / FFmpeg libraries / TagLib
+Copyright Alessandro Ghedini, Matthias C. Hormann, complexlogic and contributors
+License: BSD-2-Clause and applicable bundled component licenses
+Source: https://github.com/complexlogic/rsgain
+Keep the upstream license files with any locally installed distribution.
+
+yt-dlp 2026.08.19 (public metadata search only; no audio download)
+Copyright yt-dlp contributors
+License: Unlicense for project code. Bundled executables have additional terms.
+Source: https://github.com/yt-dlp/yt-dlp
+The YouTube and SoundCloud search extractors are unofficial and may stop working when either service changes.
+
+MusicBrainz and AcoustID remain independent external services governed by their respective terms.

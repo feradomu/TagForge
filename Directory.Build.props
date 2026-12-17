@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'TagForge'">
+    <!-- Definido antes de Microsoft.Common.props para impedir que o projeto
+         legado CueForge contamine XAML e metadados do executável atual. -->
+    <BaseIntermediateOutputPath>obj\TagForge\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\TagForge\</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
+    <!-- Lattner/Hashimoto: build determinístico e reproduzível -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>false</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

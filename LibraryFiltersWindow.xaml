@@ -1,0 +1,131 @@
+<Window x:Class="CueForge.LibraryFiltersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Filtros da biblioteca"
+        Width="826" Height="620" MinWidth="710" MinHeight="510"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="{DynamicResource PageBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI Variable Text"
+        UseLayoutRounding="True">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="ApplicationCommands.Close"/>
+    </Window.InputBindings>
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Close" Executed="Cancel_Click"/>
+    </Window.CommandBindings>
+    <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource HeaderBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="21,14">
+            <StackPanel>
+                <TextBlock Text="Filtros da biblioteca" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock Text="A faixa precisa atender a todas as condições selecionadas." Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource HeaderBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="21,11">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="ValidationText" VerticalAlignment="Center" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"
+                           Margin="0,0,14,0" AutomationProperties.LiveSetting="Polite"/>
+                <Button Grid.Column="1" Content="Limpar" Click="Clear_Click" Style="{StaticResource GhostButton}" Margin="0,0,8,0" AutomationProperties.Name="Limpar os filtros avançados"/>
+                <Button Grid.Column="2" Content="Cancelar" Click="Cancel_Click" Margin="0,0,8,0" IsCancel="True" AutomationProperties.Name="Cancelar sem aplicar filtros"/>
+                <Button Grid.Column="3" Content="Aplicar filtros" Click="Apply_Click" Style="{StaticResource PrimaryButton}" IsDefault="True" AutomationProperties.Name="Aplicar filtros avançados"/>
+            </Grid>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="21,12">
+            <StackPanel>
+                <Border Style="{StaticResource SurfaceCard}" Margin="0,0,0,10" Padding="12">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="7"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <Label Content="BPM de" Target="{Binding ElementName=MinimumBpmTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="MinimumBpmTextBox" ToolTip="BPM mínimo. Aceita vírgula ou ponto." AutomationProperties.Name="BPM mínimo"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <Label Content="BPM até" Target="{Binding ElementName=MaximumBpmTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="MaximumBpmTextBox" ToolTip="BPM máximo. Aceita vírgula ou ponto." AutomationProperties.Name="BPM máximo"/>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Column="2">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="7"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <Label Content="Energia de" Target="{Binding ElementName=MinimumEnergyTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="MinimumEnergyTextBox" ToolTip="Energia mínima, de 1 a 10" AutomationProperties.Name="Energia mínima"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <Label Content="Energia até" Target="{Binding ElementName=MaximumEnergyTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBox x:Name="MaximumEnergyTextBox" ToolTip="Energia máxima, de 1 a 10" AutomationProperties.Name="Energia máxima"/>
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Grid.Column="4">
+                                <Label Content="Gênero" Target="{Binding ElementName=GenreTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                <TextBox x:Name="GenreTextBox" ToolTip="Ex.: Funk, House, Techno" AutomationProperties.Name="Filtrar por gênero"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,9,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Label Content="Tom" Target="{Binding ElementName=KeyTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                <TextBox x:Name="KeyTextBox" ToolTip="Ex.: 8A ou Am" AutomationProperties.Name="Filtrar por tom"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label Content="Formato" Target="{Binding ElementName=FormatTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                <TextBox x:Name="FormatTextBox" ToolTip="Um formato, como MP3 ou FLAC" AutomationProperties.Name="Filtrar por formato"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <Label Content="Pasta" Target="{Binding ElementName=FolderTextBox}" Padding="0,0,0,4" Foreground="{DynamicResource MutedBrush}"/>
+                                <TextBox x:Name="FolderTextBox" ToolTip="Parte do caminho da pasta" AutomationProperties.Name="Filtrar por pasta"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="0.72*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="1.28*"/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource SurfaceCard}" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Preparar o set" Foreground="{DynamicResource AccentTextBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <CheckBox x:Name="ReadyFacet" Content="Tags prontas" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="DjVersionFacet" Content="Com versão DJ / remix / edit" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="PlaylistProtectedFacet" Content="Protegidas por playlist" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="VerifiedSuggestionFacet" Content="Sugestão verificada" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="DuplicatesFacet" Content="Possíveis duplicatas"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource SurfaceCard}" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Ação necessária" Foreground="{DynamicResource WarningBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <UniformGrid Columns="2">
+                                <StackPanel>
+                                    <CheckBox x:Name="NeedsAttentionFacet" Content="Precisa de atenção" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="ReviewFacet" Content="Na fila de revisão" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="AiReviewFacet" Content="Revisão por IA" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="HasErrorsFacet" Content="Com erro" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="AudioProblemsFacet" Content="Problema de áudio" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="AudioNotAnalyzedFacet" Content="Áudio não analisado" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="VolumeNotMeasuredFacet" Content="Volume pendente"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="MissingGenreFacet" Content="Sem gênero" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="MissingArtworkFacet" Content="Sem capa" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="MissingBpmFacet" Content="Sem BPM" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="MissingCuesFacet" Content="Sem cues" Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="CleanupPendingFacet" Content="Limpeza pendente"/>
+                                </StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
